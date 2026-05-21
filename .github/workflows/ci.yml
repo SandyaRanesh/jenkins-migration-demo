@@ -1,0 +1,19 @@
+name: Jenkins Batch Migration
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  windows-job:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Existing Batch Script
+        shell: cmd
+        run: |
+          hello.bat
